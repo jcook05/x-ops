@@ -1,0 +1,23 @@
+service: slackops
+
+provider:
+  name: aws
+  runtime: python3.11
+  iam:
+    role:
+      managedPolicies:
+        - 'your iam policy'
+  stage: ${opt:stage, 'dev'}
+  region: us-west-2
+  environment:
+functions:
+  
+  slack-request:
+    handler: slack.slackRequest
+    events:
+      - http:
+          path: /slackRequest
+          method: POST
+          cors: true
+          async: false
+          private: false

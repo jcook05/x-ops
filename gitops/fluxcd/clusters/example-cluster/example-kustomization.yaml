@@ -1,0 +1,16 @@
+---
+apiVersion: kustomize.toolkit.fluxcd.io/v1beta2
+kind: Kustomization
+metadata:
+  name: example-app
+  namespace: flux-system
+spec:
+  interval: 2m30s
+  path: ./path/to/manifests
+  prune: true
+  sourceRef:
+    kind: GitRepository
+    name: example-source-repo
+  targetNamespace: dev
+  wait: true
+  timeout: 2m

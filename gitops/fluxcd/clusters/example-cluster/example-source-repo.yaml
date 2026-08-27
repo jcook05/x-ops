@@ -1,0 +1,13 @@
+---
+apiVersion: source.toolkit.fluxcd.io/v1beta1
+kind: GitRepository
+metadata:
+  name: example-source-repo
+  namespace: flux-system
+spec:
+  interval: 30s
+  ref:
+    branch: gitopsone
+  url: ssh://git@github.com/your-repo/gitops.git
+  secretRef:
+    name: flux-system
